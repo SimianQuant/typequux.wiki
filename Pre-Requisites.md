@@ -1,0 +1,1 @@
+The wiki is *not* an introduction to typelevel programming in scala. 
