@@ -157,6 +157,20 @@ scala> m.indexFlatMapRight(1, (c: Char) => Some(s"${c}ense") :+: "Negotiations" 
 res39: /**/ = p :+: 3 :+: Some(tense) :+: Negotiations :+: 42 :+: Some(is) :+: HNil
 ```
 * You can insert an element
+
+```scala
+scala> m.insert(0, 3.14159)
+res41: /**/ = 3.14159 :+: p :+: 3 :+: t :+: Some(is) :+: HNil
+
+scala> m.insert(2, "2.718")
+res42: /**/ = p :+: 3 :+: 2.718 :+: t :+: Some(is) :+: HNil
+
+scala> m.insertRight(0, Some(6.62607))
+res43: /**/ = p :+: 3 :+: t :+: Some(is) :+: Some(6.62607) :+: HNil
+
+scala> m.insertRight(1, None)
+res44: /**/ = p :+: 3 :+: t :+: None :+: Some(is) :+: HNil
+```
 * You can insert a hlist
 * You can split at an index
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
