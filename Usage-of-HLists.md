@@ -271,6 +271,14 @@ res71: /**/ = (3,2) :+: (ai4,j) :+: (List(r, H),sdfh) :+: HNil
 
 ```
 * If each element of a hlist is a tuple2, you can unzip it
+
+```scala
+scala> val tpls = (1, true) :+: (Some("string"), "99 bottles of beer on the wall") :+: ("oogachaka", 42L) :+: HNil
+tpls: /**/ = (1,true) :+: (Some(string),99 bottles of beer on the wall) :+: (oogachaka,42) :+: HNil
+
+scala> tpls.unzip
+res72: /**/ = (1 :+: Some(string) :+: oogachaka :+: HNil,true :+: 99 bottles of beer on the wall :+: 42 :+: HNil)
+```
 * You can apply natural transformations on hlists
 * You can down convert an hlist
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
