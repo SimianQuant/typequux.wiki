@@ -54,7 +54,7 @@ res1: Long = 4
 scala> HNil.length
 res2: Long = 0
 ```
-* You can select an element
+* You can select an element using an integer index
 
 ```scala
 scala> val p = 3 :+: true :+: "asdf" :+: false :+: 'k' :+: () :+: 13 :+: 9.3 :+: HNil
