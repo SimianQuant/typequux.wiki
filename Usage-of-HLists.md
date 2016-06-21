@@ -66,6 +66,20 @@ res12: /**/ = 3 :+: true :+: HNil
 
 ```
 * You can take elements. The argument is the number of elements to take.
+
+```scala
+scala> p.take(0)
+res13: typequux.typequux.HNil = HNil
+
+scala> p.take(4)
+res14: /**/ = 3 :+: true :+: asdf :+: false :+: HNil
+
+scala> p.takeRight(4)
+res15: /**/ = k :+: () :+: 13 :+: 9.3 :+: HNil
+
+scala> p.takeRight(8)
+res16: /**/ = 3 :+: true :+: asdf :+: false :+: k :+: () :+: 13 :+: 9.3 :+: HNil
+```
 * You can update individual elements
 * You can remove an element
 * You can map an element
