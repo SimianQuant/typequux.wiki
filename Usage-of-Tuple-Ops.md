@@ -95,6 +95,20 @@ scala> p.takeRight(4)
 res29: (Char, Unit, Int, Double) = (k,(),13,9.3)
 ```
 * You can update individual elements
+
+```scala
+scala> p.updated(0, None)
+res30: /**/ = (None,true,asdf,false,k,(),13,9.3)
+
+scala> p.updated(2, List(true, false))
+res31: /**/ = (3,true,List(true, false),false,k,(),13,9.3)
+
+scala> p.updatedRight(0, "oogachaka")
+res32: /**/ = (3,true,asdf,false,k,(),13,oogachaka)
+
+scala> p.updatedRight(3, 42)
+res33: /**/ = (3,true,asdf,false,42,(),13,9.3)
+```
 * You can remove an element
 * You can map an element
 * You can flatmap an element (so long as a tuple of the resulting arity can be constructed)
