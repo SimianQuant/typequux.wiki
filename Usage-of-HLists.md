@@ -402,7 +402,7 @@ res94: List[(Int, (BigInt, Long))] = List((1,(0,2)), (2,(1,4)), (3,(1,8)))
 scala> fz3.zipwith { case b :+: i :+: s :+: _ => (i, b, s) }
 res95: Stream[(Int, BigInt, String)] = Stream()
 ```
-* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list.
+* Provided that there exists an implicit conversion to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list.
 
 ```scala
 scala> :paste
