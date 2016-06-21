@@ -30,8 +30,42 @@ scala> HNil.length
 res2: Long = 0
 ```
 * You can select an element
-* You can drop elements
-* You can take elements
+
+```scala
+scala> val p = 3 :+: true :+: "asdf" :+: false :+: 'k' :+: () :+: 13 :+: 9.3 :+: HNil
+p: /**/ = 3 :+: true :+: asdf :+: false :+: k :+: () :+: 13 :+: 9.3 :+: HNil
+
+scala> p(0)
+res3: Int = 3
+
+scala> p(4)
+res4: Char = k
+
+scala> p.right(0)
+res5: Double = 9.3
+
+scala> p.right(6)
+res6: Boolean = true
+
+scala> p(100) // does not compile
+```
+* You can drop elements. The arguments is the number of elements to drop.
+
+```scala
+scala> p.drop(0)
+res7: /**/ = 3 :+: true :+: asdf :+: false :+: k :+: () :+: 13 :+: 9.3 :+: HNil
+
+scala> p.drop(4)
+res8: /**/ = k :+: () :+: 13 :+: 9.3 :+: HNil
+
+scala> p.dropRight(4)
+res10: /**/ = 3 :+: true :+: asdf :+: false :+: HNil
+
+scala> p.dropRight(6)
+res12: /**/ = 3 :+: true :+: HNil
+
+```
+* You can take elements. The argument is the number of elements to take.
 * You can update individual elements
 * You can remove an element
 * You can map an element
@@ -42,6 +76,7 @@ res2: Long = 0
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
 * If each element of a hlist is a tuple2, you can unzip it
 * You can split hlists
+* You can index a hlist with a type. In case multiple elements have the indexed type, the element furthest to the right is selected
 * You can apply natural transformations on hlists
 * You can down convert an hlist
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
