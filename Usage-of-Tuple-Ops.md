@@ -330,6 +330,60 @@ res88: Stream[(Int, BigInt, String)] = Stream()
 ```
 * Provided that there exists an implicit conversion to a common type for each element of a tuple, you can `foreach`, `count`, `exists`, `forall` and `foldleft` as you would use with a standard library collection. 
 
+```scala
+scala> :paste
+// Entering paste mode (ctrl-D to finish)
+
+trait Lengthable {
+  def length: Int
+}
+object Lengthable {
+  implicit def int2Lengthable(i: Int): Lengthable = new Lengthable {
+    override def length = i
+  }
+  implicit def string2Lengthable(s: String): Lengthable = new Lengthable {
+    override def length = s.length
+  }
+  implicit def seq2Lengthable[T](s: Seq[T]): Lengthable = new Lengthable {
+    override def length = s.length
+  }
+  implicit def bool2Lengthable(b: Boolean): Lengthable = new Lengthable {
+    override def length = if (b) 1 else 0
+  }
+  implicit def tuple2Lengthable[T, U](t: (T, U))(implicit ev0: T => Lengthable, ev1: U => Lengthable): Lengthable =
+    new Lengthable {
+      override def length = t._1.length * t._2.length
+    }
+}
+
+// Exiting paste mode, now interpreting.
+
+defined trait Lengthable
+defined object Lengthable
+
+scala> val cvt = (3, "oogachaka", List(1, 2, 3), Vector("cow", "chicken"), false, (5, "ho gaya"))
+cvt: /**/ = (3,oogachaka,List(1, 2, 3),Vector(cow, chicken),false,(5,ho gaya))
+
+scala> var maxl = 0
+maxl: Int = 0
+
+scala> cvt.foreach[Lengthable](l => maxl = math.max(maxl, l.length))
+
+scala> maxl
+res90: Int = 35
+
+scala> cvt.exists[Lengthable](_.length < 10)
+res91: Boolean = true
+
+scala> cvt.forall[Lengthable](_.length > 0)
+res92: Boolean = false
+
+scala> cvt.count[Lengthable](_.length > 5)
+res93: Int = 2
+
+scala> cvt.foldLeft[Int, Lengthable](0)(_ + _.length)
+res94: Int = 52
+```
 ### See also
 * [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
 * [Arity zip constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Zip-Constraints)
