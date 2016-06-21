@@ -1,6 +1,20 @@
 TypeQuux ships with a rich API for operating on heterogenous lists and subsumes operations typically associated with klists. Operations that would result in runtime errors (mostly) do not compile. All indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right.
 
 * They are covariant
+
+    ```scala
+import typequux._ // package
+import typequux._ // package object
+
+type LT = String :+: AnyVal :+: AnyRef :+: Traversable[_] :+: Option[Int] :+: HNil
+type ST = String :+: Long :+: Set[Double] :+: List[Int] :+: None.type :+: HNil
+
+implicitly[ST <:< LT] // compiles
+
+val a =  "mmm" :+: 42L :+: Set(3.14, 2.718) :+: List(1, 2, 3) :+: None :+: HNil
+val l: AT = a
+val s: ST = a
+```
 * They support value level length
 * You can select an element
 * You can drop elements
