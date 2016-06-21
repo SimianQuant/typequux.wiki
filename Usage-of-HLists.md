@@ -402,7 +402,65 @@ res94: List[(Int, (BigInt, Long))] = List((1,(0,2)), (2,(1,4)), (3,(1,8)))
 scala> fz3.zipwith { case b :+: i :+: s :+: _ => (i, b, s) }
 res95: Stream[(Int, BigInt, String)] = Stream()
 ```
-* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
+* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list.
+
+```scala
+scala> :paste
+// Entering paste mode (ctrl-D to finish)
+
+trait Lengthable {
+  def length: Int
+}
+object Lengthable {
+  implicit def int2Lengthable(i: Int): Lengthable = new Lengthable {
+    override def length = i
+  }
+  implicit def string2Lengthable(s: String): Lengthable = new Lengthable {
+    override def length = s.length
+  }
+  implicit def seq2Lengthable[T](s: Seq[T]): Lengthable = new Lengthable {
+    override def length = s.length
+  }
+  implicit def bool2Lengthable(b: Boolean): Lengthable = new Lengthable {
+    override def length = if (b) 1 else 0
+  }
+  implicit def tuple2Lengthable[T, U](t: (T, U))(implicit ev0: T => Lengthable, ev1: U => Lengthable): Lengthable =
+    new Lengthable {
+      override def length = t._1.length * t._2.length
+    }
+}
+
+// Exiting paste mode, now interpreting.
+
+defined trait Lengthable
+defined object Lengthable
+
+scala> val cvt = 3 :+: "oogachaka" :+: List(1, 2, 3) :+: Vector("cow", "chicken") :+: false :+: (5, "ho gaya") :+: HNil
+cvt: /**/ = 3 :+: oogachaka :+: List(1, 2, 3) :+: Vector(cow, chicken) :+: false :+: (5,ho gaya) :+: HNil
+
+scala> var maxl = 0
+maxl: Int = 0
+
+scala> cvt.foreach[Lengthable](l => maxl = math.max(maxl, l.length))
+
+scala> maxl
+res98: Int = 35
+
+scala> cvt.exists[Lengthable](_.length < 10)
+res99: Boolean = true
+
+scala> cvt.forall[Lengthable](_.length >= 0)
+res100: Boolean = true
+
+scala> cvt.forall[Lengthable](_.length > 0)
+res101: Boolean = false
+
+scala> cvt.count[Lengthable](_.length > 5)
+res102: Int = 2
+
+scala> cvt.foldLeft[Int, Lengthable](0)(_ + _.length)
+res103: Int = 52
+```
 
 ### See also
 * [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
