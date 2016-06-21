@@ -1,1 +1,26 @@
-Describes usage of hlists
+TypeQuux ships with a rich API for operating on heterogenous lists and subsumes operations typically associated with klists. Operations that would result in runtime errors (mostly) do not compile. All indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right.
+
+* They are covariant
+* They support value level length
+* You can select an element
+* You can drop elements
+* You can take elements
+* You can update individual elements
+* You can remove an element
+* You can map an element
+* You can flatmap an element
+* You can insert an element
+* You can insert a hlist
+* You can split at an index
+* You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
+* If each element of a hlist is a tuple2, you can unzip it
+* You can split hlists
+* You can apply natural transformations on hlists
+* You can down convert an hlist
+* You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
+* You can perform arbitrary arity zips and zipwiths on traversables with hlists
+* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use foreach, count, exists, forall and foldleft as you would with a standard library list
+
+### See also
+* [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
+* [Arity zip constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Zip-Constraints)
