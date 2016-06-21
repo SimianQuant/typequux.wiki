@@ -1,1 +1,29 @@
-Describes usage of tuple operations
+Tuples support the same operations as hlists. This is achieved by converting the tuple to an hlist, performing the corresponding operation on the hlist and converting back the result. Therefore the performance of an operation on a tuple will be strictly worse than that of the operation on the corresponding hlist. However, tuples *are* a part of the standard scala library and will be more interoperable with the rest of your codebase and code that uses tuples is, by virtue of familiarity, easier to parse. So unless profiling shows that an hlist-style operation is the bottleneck (which will almost never be the case), feel free to use the operations listed. 
+
+As with hlists, all indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right. 
+
+* You can "cons" an element onto a tuple.
+* You can append two tuples.
+* You can reverse tuples.
+* You can get an integer representation of its arity.
+* You can select an element using an integer index.
+* You can drop elements. The argument is the number of elements to drop.
+* You can take elements. The argument is the number of elements to take.
+* You can update individual elements
+* You can remove an element
+* You can map an element
+* You can flatmap an element (so long as a tuple of the resulting arity can be constructed)
+* You can insert an element. The index is the position at which the inserted element will go.
+* You can insert a tuple. The index is the position at which the first element of the inserted tuple will go. 
+* You can split at an index
+* You can zip two tuples together. The arity of the resulting tuple is the minimum of the arity of the originals
+* If each element of a tuple is a tuple2, you can unzip it
+* You can apply natural transformations on tuples
+* You can down convert tuples
+* You can apply a tuple of functions to a tuple of arguments (provided that they have the same arity)
+* You can perform arbitrary arity zips and zipwiths
+* Provided that there exists an implicit conversion to a common type for each element of a tuple, you can `foreach`, `count`, `exists`, `forall` and `foldleft` as you would use with a standard library collection. 
+
+### See also
+* [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
+* [Arity zip constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Zip-Constraints)
