@@ -110,6 +110,20 @@ scala> p.updatedRight(3, 42)
 res33: /**/ = (3,true,asdf,false,42,(),13,9.3)
 ```
 * You can remove an element
+
+```scala
+scala> p.remove(0)
+res34: /**/ = (true,asdf,false,k,(),13,9.3)
+
+scala> p.remove(4)
+res35: /**/ = (3,true,asdf,false,(),13,9.3)
+
+scala> p.removeRight(0)
+res36: /**/ = (3,true,asdf,false,k,(),13)
+
+scala> p.removeRight(2)
+res37: /**/ = (3,true,asdf,false,k,13,9.3)
+```
 * You can map an element
 * You can flatmap an element (so long as a tuple of the resulting arity can be constructed)
 * You can insert an element. The index is the position at which the inserted element will go.
