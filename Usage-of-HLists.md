@@ -18,6 +18,30 @@ val l: AT = a
 val s: ST = a
 ```
 * You can concatenate them
+
+```scala
+scala> val a = 3 :+: "ai4" :+: List('r', 'h') :+: HNil; val b = '3' :+: 2 :+: 'j' :+: "sdfh" :+: HNil
+a: /**/ = 3 :+: ai4 :+: List(r, h) :+: HNil
+b: /**/ = 3 :+: 2 :+: j :+: sdfh :+: HNil
+
+scala> val ab = a :++: b
+ab: /**/ = 3 :+: ai4 :+: List(r, h) :+: 3 :+: 2 :+: j :+: sdfh :+: HNil
+```
+* You can reverse them
+
+```scala
+scala> val x = "str" :+: true :+: 1 :+: Some(3.14) :+: HNil
+x: /**/ = str :+: true :+: 1 :+: Some(3.14) :+: HNil
+
+scala> val xr = x.reverse
+xr: /**/ = Some(3.14) :+: 1 :+: true :+: str :+: HNil
+
+scala> val xrr = xr.reverse
+xrr: /**/ = str :+: true :+: 1 :+: Some(3.14) :+: HNil
+
+scala> x == xrr
+res26: Boolean = true
+```
 * They support value level length
 
 ```scala
