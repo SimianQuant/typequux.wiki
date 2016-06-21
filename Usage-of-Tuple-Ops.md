@@ -176,8 +176,41 @@ scala> m.insertMRight(1, (true, "foo", 2))
 res59: /**/ = (p,3,t,List(puppies, kittens, goat),true,foo,2,Some(is))
 ```
 * You can split at an index
+
+```scala
+scala> m.splitAt(2)
+res61: /**/ = ((p,3),(t,List(puppies, kittens, goat),Some(is)))
+
+scala> m.splitAtRight(4)
+res62: /**/ = (p,(3,t,List(puppies, kittens, goat),Some(is)))
+```
 * You can zip two tuples together. The arity of the resulting tuple is the minimum of the arity of the originals
+
+```scala
+scala> val t1 = (true, 1, Some("ho gaya"))
+t1: /**/ = (true,1,Some(ho gaya))
+
+scala> val t2 = (99, 3.14, None, List(5, 4, 3, 2, 1))
+t2: /**/ = (99,3.14,None,List(5, 4, 3, 2, 1))
+
+scala> t1 zip t2
+res64: /**/ = ((true,99),(1,3.14),(Some(ho gaya),None))
+
+scala> t2 zip t1
+res65: /**/ = ((99,true),(3.14,1),(None,Some(ho gaya)))
+
+scala> t1 zip t2.drop(1)
+res66: /**/ = ((true,3.14),(1,None),(Some(ho gaya),List(5, 4, 3, 2, 1)))
+```
 * If each element of a tuple is a tuple2, you can unzip it
+
+```scala
+scala> val tz = (("stannis", 99), (Some("the mannis"), 'c'), (List("husky", "great dane"), Set(1, 2, 3, 4, 4)))
+tz: /**/ = ((stannis,99),(Some(the mannis),c),(List(husky, great dane),Set(1, 2, 3, 4)))
+
+scala> tz.unzip
+res67: /**/ = ((stannis,Some(the mannis),List(husky, great dane)),(99,c,Set(1, 2, 3, 4)))
+```
 * You can apply natural transformations on tuples
 * You can down convert tuples
 * You can apply a tuple of functions to a tuple of arguments (provided that they have the same arity)
