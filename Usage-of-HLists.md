@@ -280,9 +280,23 @@ scala> tpls.unzip
 res72: /**/ = (1 :+: Some(string) :+: oogachaka :+: HNil,true :+: 99 bottles of beer on the wall :+: 42 :+: HNil)
 ```
 * You can apply natural transformations on hlists
+
+```scala
+scala> val list2Option: List ~> Option = new (List ~> Option) {override def apply[T](x: List[T]) = x.headOption}
+list2Option: /**/ = $anon$1@5f86728f
+
+scala> val hl1 = List(1, 2, 3) :+: List[Boolean]() :+: List("oogachaka", "ho gaya") :+: HNil
+hl1: /**/ = List(1, 2, 3) :+: List() :+: List(oogachaka, ho gaya) :+: HNil
+
+scala> hl1 transform list2Option
+res73: /**/ = Some(1) :+: None :+: Some(oogachaka) :+: HNil
+
+scala> HNil transform list2Option
+res74: /**/ = HNil
+```
 * You can down convert an hlist
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
-* You can perform arbitrary arity zips and zipwiths on traversables with hlists
+* You can perform arbitrary arity zips and zipwiths with hlists
 * Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
 
 ### See also
