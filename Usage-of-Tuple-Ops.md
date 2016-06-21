@@ -212,8 +212,53 @@ scala> tz.unzip
 res67: /**/ = ((stannis,Some(the mannis),List(husky, great dane)),(99,c,Set(1, 2, 3, 4)))
 ```
 * You can apply natural transformations on tuples
+
+```scala
+scala> val trt = (List(1, 2, 3), List(true, false), List("omega", "alpha"))
+trt: /**/ = (List(1, 2, 3),List(true, false),List(omega, alpha))
+
+scala> val sqto: Seq ~> Option = new (Seq ~> Option) {override def apply[T](x: Seq[T]) = x.headOption}
+sqto: /**/ = $anon$1@6ded41b4
+
+scala> trt transform sqto
+res68: /**/ = (Some(1),Some(true),Some(omega))
+```
 * You can down convert tuples
-* You can apply a tuple of functions to a tuple of arguments (provided that they have the same arity)
+
+```scala
+scala> import typequux._ // for the Id type constructor
+import typequux._
+
+scala> val sqdo: Seq ~> Id = new (Seq ~> Id) {override def apply[T](x: Seq[T]) = x(0)}
+sqdo: typequux.~>[Seq,typequux.typequux.Id] = $anon$1@5112b55
+
+scala> trt down sqdo
+res69: (Int, Boolean, String) = (1,true,omega)
+```
+* You can apply a tuple of functions to a tuple of arguments (provided that they have the same arity). Or you could yoda-apply it.
+
+```scala
+scala> val funcs = ((i: Int) => i << 1, (s: String) => s.toUpperCase, (d: Double) => d * 2, (l: List[Int]) => l.headOption)
+funcs: (Int => Int, String => String, Double => Double, List[Int] => Option[Int]) = (<function1>,<function1>,<function1>,<function1>)
+
+scala> val args1 = (1, "alpha", 4.0, List(1, 2, 3))
+args1: /**/ = (1,alpha,4.0,List(1, 2, 3))
+
+scala> val args2 = (2, "OMEGA", 9.0, List[Int]())
+args2: /**/ = (2,OMEGA,9.0,List())
+
+scala> funcs fapply args1
+res70: /**/ = (2,ALPHA,8.0,Some(1))
+
+scala> funcs fapply args2
+res71: /**/ = (4,OMEGA,18.0,None)
+
+scala> args1 yapply funcs // yoda apply: to this data, apply the function
+res72: /**/ = (2,ALPHA,8.0,Some(1))
+
+scala> args2 yapply funcs
+res74: /**/ = (4,OMEGA,18.0,None)
+```
 * You can perform arbitrary arity zips and zipwiths
 * Provided that there exists an implicit conversion to a common type for each element of a tuple, you can `foreach`, `count`, `exists`, `forall` and `foldleft` as you would use with a standard library collection. 
 
