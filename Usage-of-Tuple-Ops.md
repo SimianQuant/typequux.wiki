@@ -59,8 +59,41 @@ scala> t3.length
 res15: Long = 7
 ```
 * You can select an element using an integer index.
+
+```scala
+scala> val p = (3, true, "asdf", false, 'k', (), 13, 9.3)
+p: /**/ = (3,true,asdf,false,k,(),13,9.3)
+
+scala> p(0)
+res21: Int = 3
+
+scala> p(3)
+res22: Boolean = false
+
+scala> p.right(0)
+res23: Double = 9.3
+
+scala> p.right(1)
+res25: Int = 13
+```
 * You can drop elements. The argument is the number of elements to drop.
+
+```scala
+scala> p.drop(3)
+res26: (Boolean, Char, Unit, Int, Double) = (false,k,(),13,9.3)
+
+scala> p.dropRight(2)
+res27: (Int, Boolean, String, Boolean, Char, Unit) = (3,true,asdf,false,k,())
+```
 * You can take elements. The argument is the number of elements to take.
+
+```scala
+scala> p.take(2)
+res28: (Int, Boolean) = (3,true)
+
+scala> p.takeRight(4)
+res29: (Char, Unit, Int, Double) = (k,(),13,9.3)
+```
 * You can update individual elements
 * You can remove an element
 * You can map an element
