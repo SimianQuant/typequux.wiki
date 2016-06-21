@@ -260,6 +260,74 @@ scala> args2 yapply funcs
 res74: /**/ = (4,OMEGA,18.0,None)
 ```
 * You can perform arbitrary arity zips and zipwiths
+
+```scala
+scala> val tz1 = (List(1, 2, 3), List(true, false))
+tz1: /**/ = (List(1, 2, 3),List(true, false))
+
+scala> val tz2 = (Vector(1, 2, 3), Vector(true, false), Vector("alpha", "beta", "charlie", "delta"), Vector(3.14, 2.718, 6.262))
+tz2: /**/ = (Vector(1, 2, 3),Vector(true, false),Vector(alpha, beta, charlie, delta),Vector(3.14, 2.718, 6.262))
+
+scala> tz1.azipped
+res75: List[(Int, Boolean)] = List((1,true), (2,false))
+
+scala> tz2.azipped
+res76: scala.collection.immutable.Vector[(Int, Boolean, String, Double)] = Vector((1,true,alpha,3.14), (2,false,beta,2.718))
+
+scala> tz1.zipwith { case (i, b) => (b, i) }
+res77: List[(Boolean, Int)] = List((true,1), (false,2))
+
+scala> tz2.zipwith { case (i, b, s, d) => ((i, s), (b, d)) }
+res78: scala.collection.immutable.Vector[((Int, String), (Boolean, Double))] = Vector(((1,alpha),(true,3.14)), ((2,beta),(false,2.718)))
+
+scala> val fibs: Stream[BigInt] = { def go(i: BigInt, j: BigInt): Stream[BigInt] = (i + j) #:: go(j, i + j); BigInt(0) #:: BigInt(1) #:: go(0, 1)}
+fibs: Stream[BigInt] = Stream(0, ?)
+
+scala> val nats: Stream[Int] = Stream.from(1)
+nats: Stream[Int] = Stream(1, ?)
+
+scala> val pows: Stream[Long] = { def go(n: Int): Stream[Long] = (1L << n) #:: go(n + 1); go(1)}
+pows: Stream[Long] = Stream(2, ?)
+
+scala> val sz1 = (fibs, nats)
+sz1: (Stream[BigInt], Stream[Int]) = (Stream(0, ?),Stream(1, ?))
+
+scala> val sz2 = (fibs, nats, pows)
+sz2: /**/ = (Stream(0, ?),Stream(1, ?),Stream(2, ?))
+
+scala> val sz3 = (fibs, nats, Stream.empty[String])
+sz3: /**/ = (Stream(0, ?),Stream(1, ?),Stream())
+
+scala> sz1.azipped
+res79: Stream[(BigInt, Int)] = Stream((0,1), ?)
+
+scala> sz2.azipped
+res80: Stream[(BigInt, Int, Long)] = Stream((0,1,2), ?)
+
+scala> sz3.azipped
+res81: Stream[(BigInt, Int, String)] = Stream()
+
+scala> (res79 take 3).toVector
+res82: Vector[(BigInt, Int)] = Vector((0,1), (1,2), (1,3))
+
+scala> (res80 take 3).toList
+res83: List[(BigInt, Int, Long)] = List((0,1,2), (1,2,4), (1,3,8))
+
+scala> sz1.zipwith { case (b, i) => (i, b) }
+res84: Stream[(Int, BigInt)] = Stream((1,0), ?)
+
+scala> (res84 take 3).toList
+res85: List[(Int, BigInt)] = List((1,0), (2,1), (3,1))
+
+scala> sz2.zipwith { case (b, i, l) => (i, (b, l)) }
+res86: Stream[(Int, (BigInt, Long))] = Stream((1,(0,2)), ?)
+
+scala> (res86 take 4).toArray
+res87: Array[(Int, (BigInt, Long))] = Array((1,(0,2)), (2,(1,4)), (3,(1,8)), (4,(2,16)))
+
+scala> sz3.zipwith { case (b, i, s) => (i, b, s) }
+res88: Stream[(Int, BigInt, String)] = Stream()
+```
 * Provided that there exists an implicit conversion to a common type for each element of a tuple, you can `foreach`, `count`, `exists`, `forall` and `foldleft` as you would use with a standard library collection. 
 
 ### See also
