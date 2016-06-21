@@ -124,6 +124,20 @@ scala> m.updatedRight(2, None)
 res24: /**/ = p :+: None :+: t :+: Some(is) :+: HNil
 ```
 * You can remove an element
+
+```scala
+scala> m.remove(0)
+res28: typequux.HCons[Int,typequux.HCons[Char,typequux.HCons[Some[String],typequux.HNil.type]]] = 3 :+: t :+: Some(is) :+: HNil
+
+scala> m.remove(3)
+res29: typequux.typequux.:+:[String,typequux.typequux.:+:[Int,typequux.typequux.:+:[Char,typequux.HNil.type]]] = p :+: 3 :+: t :+: HNil
+
+scala> m.removeRight(0)
+res30: typequux.typequux.:+:[String,typequux.typequux.:+:[Int,typequux.typequux.:+:[Char,typequux.HNil.type]]] = p :+: 3 :+: t :+: HNil
+
+scala> m.removeRight(2)
+res31: typequux.typequux.:+:[String,typequux.HCons[Char,typequux.HCons[Some[String],typequux.HNil.type]]] = p :+: t :+: Some(is) :+: HNil
+```
 * You can map an element
 * You can flatmap an element
 * You can insert an element
