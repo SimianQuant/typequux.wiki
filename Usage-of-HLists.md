@@ -187,6 +187,23 @@ scala> m.insertMRight(2, true :+: "foo" :+: HNil)
 res48: /**/ = p :+: 3 :+: true :+: foo :+: t :+: Some(is) :+: HNil
 ```
 * You can split at an index
+
+```scala
+scala> val w = 3 :+: true :+: "asdf" :+: 'k' :+: () :+: 9.3 :+: HNil
+w: /**/ = 3 :+: true :+: asdf :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.splitAt(0)
+res50: /**/ = (HNil,3 :+: true :+: asdf :+: k :+: () :+: 9.3 :+: HNil)
+
+scala> w.splitAt(3)
+res51: /**/ = (3 :+: true :+: asdf :+: HNil,k :+: () :+: 9.3 :+: HNil)
+
+scala> w.splitAtRight(2)
+res53: /**/ = (3 :+: true :+: asdf :+: k :+: HNil,() :+: 9.3 :+: HNil)
+
+scala> w.splitAtRight(4)
+res54: /**/ = (3 :+: true :+: HNil,asdf :+: k :+: () :+: 9.3 :+: HNil)
+```
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
 * If each element of a hlist is a tuple2, you can unzip it
 * You can index a hlist with a type. In case multiple elements have the indexed type, the element furthest to the right is selected
