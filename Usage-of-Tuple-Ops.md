@@ -16,8 +16,48 @@ scala> 3.14 :*: None :*: res0
 res1: /**/ = (3.14,None,22,str,true,1,Some(3.14))
 ```
 * You can append two tuples.
+
+```scala
+scala> val t1 = (Some(3.14), 1, true, "str"); val t2 = ('3', 2, "sdfg")
+t1: /**/ = (Some(3.14),1,true,str)
+t2: /**/ = (3,2,sdfg)
+
+scala> val t3 = t1 :**: t2
+t3: /**/ = (Some(3.14),1,true,str,3,2,sdfg)
+```
 * You can reverse tuples.
+
+```scala
+scala> t1.reverse
+res3: /**/ = (str,true,1,Some(3.14))
+
+scala> t2.reverse
+res4: /**/ = (sdfg,2,3)
+
+scala> t3.reverse
+res5: /**/ = (sdfg,2,3,str,true,1,Some(3.14))
+
+scala> t1.reverse.reverse == t1
+res10: Boolean = true
+
+scala> t2.reverse.reverse == t2
+res11: Boolean = true
+
+scala> t3.reverse.reverse == t3
+res12: Boolean = true
+```
 * You can get an integer representation of its arity.
+
+```scala
+scala> t1.length
+res13: Long = 4
+
+scala> t2.length
+res14: Long = 3
+
+scala> t3.length
+res15: Long = 7
+```
 * You can select an element using an integer index.
 * You can drop elements. The argument is the number of elements to drop.
 * You can take elements. The argument is the number of elements to take.
