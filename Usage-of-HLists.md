@@ -156,7 +156,7 @@ res38: /**/ = p :+: 3 :+: 116 :+: tasty :+: Some(is) :+: HNil
 scala> m.indexFlatMapRight(1, (c: Char) => Some(s"${c}ense") :+: "Negotiations" :+: 42 :+: HNil)
 res39: /**/ = p :+: 3 :+: Some(tense) :+: Negotiations :+: 42 :+: Some(is) :+: HNil
 ```
-* You can insert an element
+* You can insert an element. The index is the position at which the inserted element will go. 
 
 ```scala
 scala> m.insert(0, 3.14159)
@@ -171,11 +171,24 @@ res43: /**/ = p :+: 3 :+: t :+: Some(is) :+: Some(6.62607) :+: HNil
 scala> m.insertRight(1, None)
 res44: /**/ = p :+: 3 :+: t :+: None :+: Some(is) :+: HNil
 ```
-* You can insert a hlist
+* You can insert a hlist. The index is the position at which the head of the inserted hlist will go. 
+
+```scala
+scala> m.insertM(0, true :+: "foo" :+: HNil)
+res45: /**/ = true :+: foo :+: p :+: 3 :+: t :+: Some(is) :+: HNil
+
+scala> m.insertM(2, true :+: "foo" :+: HNil)
+res46: /**/ = p :+: 3 :+: true :+: foo :+: t :+: Some(is) :+: HNil
+
+scala> m.insertMRight(0, true :+: "foo" :+: HNil) // essentially concatenation
+res47: /**/ = p :+: 3 :+: t :+: Some(is) :+: true :+: foo :+: HNil
+
+scala> m.insertMRight(2, true :+: "foo" :+: HNil) 
+res48: /**/ = p :+: 3 :+: true :+: foo :+: t :+: Some(is) :+: HNil
+```
 * You can split at an index
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
 * If each element of a hlist is a tuple2, you can unzip it
-* You can split hlists
 * You can index a hlist with a type. In case multiple elements have the indexed type, the element furthest to the right is selected
 * You can apply natural transformations on hlists
 * You can down convert an hlist
