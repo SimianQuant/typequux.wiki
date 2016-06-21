@@ -204,9 +204,49 @@ res53: /**/ = (3 :+: true :+: asdf :+: k :+: HNil,() :+: 9.3 :+: HNil)
 scala> w.splitAtRight(4)
 res54: /**/ = (3 :+: true :+: HNil,asdf :+: k :+: () :+: 9.3 :+: HNil)
 ```
+* You can index an hlist with a type. Type-indexes support `at`, `take`, `drop`, `update`, `remove`, `map`, `flatmap`, `element insertion`, `hlist insertion` and `splitAt`
+
+```scala
+scala> w.t[String].at
+res55: String = asdf
+
+scala> w.t[String].before
+res56: /**/ = 3 :+: true :+: HNil
+
+scala> w.t[String].after
+res57: /**/ = k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[String].drop
+res58: /**/ = asdf :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[String].take
+res59: /**/ = 3 :+: true :+: HNil
+
+scala> w.t[String].updated(19)
+res60: /**/ = 3 :+: true :+: 19 :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[Unit].remove
+res61: /**/ = 3 :+: true :+: asdf :+: k :+: 9.3 :+: HNil
+
+scala> w.t[Char].map(_.isUpper)
+res62: /**/ = 3 :+: true :+: asdf :+: false :+: () :+: 9.3 :+: HNil
+
+scala> w.t[String].flatMap(s => s(0) :+: s.substring(1) :+: HNil)
+res63: /**/ = 3 :+: true :+: a :+: sdf :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[String].insert(Some(4.4))
+res64: /**/ = 3 :+: true :+: Some(4.4) :+: asdf :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[String].insertM(Some(true) :+: None :+: HNil)
+res65: /**/ = 3 :+: true :+: Some(true) :+: None :+: asdf :+: k :+: () :+: 9.3 :+: HNil
+
+scala> w.t[Char].splitAt
+res66: /**/ = (3 :+: true :+: asdf :+: HNil,k :+: () :+: 9.3 :+: HNil)
+
+```
+* When indexing by type, if  case multiple elements have the indexed type, the element furthest to the right is selected
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
 * If each element of a hlist is a tuple2, you can unzip it
-* You can index a hlist with a type. In case multiple elements have the indexed type, the element furthest to the right is selected
 * You can apply natural transformations on hlists
 * You can down convert an hlist
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
