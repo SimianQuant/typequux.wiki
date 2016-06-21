@@ -309,7 +309,30 @@ res75: /**/ = 1 :+: true :+: HNil
 scala> HNil down list2Down
 res76: /**/ = HNil
 ```
-* You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
+* You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks.
+
+```scala
+scala> val y1 = 9.75 :+: 'x' :+: HNil
+y1: /**/ = 9.75 :+: x :+: HNil
+
+scala> val y2 = -2.125 :+: 'X' :+: HNil
+y2: /**/ = -2.125 :+: X :+: HNil
+
+scala> val f = ((x: Double) => x + 5) :+: ((x: Char) => x.isUpper) :+: HNil
+f: /**/ = <function1> :+: <function1> :+: HNil
+
+scala>  f fapply y1
+res77: /**/ = 14.75 :+: false :+: HNil
+
+scala>  f fapply y2
+res78: /**/ = 2.875 :+: true :+: HNil
+
+scala>  y1 yapply f // yoda-application to the data, apply the function
+res79: /**/ = 14.75 :+: false :+: HNil
+
+scala>  y2 yapply f
+res80: /**/ = 2.875 :+: true :+: HNil
+```
 * You can perform arbitrary arity zips and zipwiths with hlists
 * Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
 
