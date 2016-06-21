@@ -295,6 +295,20 @@ scala> HNil transform list2Option
 res74: /**/ = HNil
 ```
 * You can down convert an hlist
+
+```scala
+scala> val list2Down: Vector ~> Id = new (Vector ~> Id) {override def apply[T](x: Vector[T]) = x(0)}
+list2Down: /**/ = $anon$1@72a2ac2c
+
+scala> val hl2 = Vector(1, 2, 1) :+: Vector(true) :+: HNil
+hl2: /**/ = Vector(1, 2, 1) :+: Vector(true) :+: HNil
+
+scala> hl2 down list2Down
+res75: /**/ = 1 :+: true :+: HNil
+
+scala> HNil down list2Down
+res76: /**/ = HNil
+```
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
 * You can perform arbitrary arity zips and zipwiths with hlists
 * Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
