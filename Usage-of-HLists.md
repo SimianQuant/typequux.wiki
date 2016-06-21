@@ -17,6 +17,7 @@ val a =  "mmm" :+: 42L :+: Set(3.14, 2.718) :+: List(1, 2, 3) :+: None :+: HNil
 val l: AT = a
 val s: ST = a
 ```
+* You can concatenate them
 * They support value level length
 
 ```scala
@@ -81,6 +82,23 @@ scala> p.takeRight(8)
 res16: /**/ = 3 :+: true :+: asdf :+: false :+: k :+: () :+: 13 :+: 9.3 :+: HNil
 ```
 * You can update individual elements
+
+```scala
+scala> val m = "p" :+: 3 :+: 't' :+: Some("is") :+: HNil
+m: /**/ = p :+: 3 :+: t :+: Some(is) :+: HNil
+
+scala> m.updated(2, 110)
+res20: /**/ = p :+: 3 :+: 110 :+: Some(is) :+: HNil
+
+scala> m.updated(0, 2.718)
+res21: /**/ = 2.718 :+: 3 :+: t :+: Some(is) :+: HNil
+
+scala> m.updatedRight(0, List("dogs", "cats"))
+res22: /**/ = p :+: 3 :+: t :+: List(dogs, cats) :+: HNil
+
+scala> m.updatedRight(2, None)
+res24: /**/ = p :+: None :+: t :+: Some(is) :+: HNil
+```
 * You can remove an element
 * You can map an element
 * You can flatmap an element
