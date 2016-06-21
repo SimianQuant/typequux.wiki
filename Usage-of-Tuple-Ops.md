@@ -1,8 +1,20 @@
 Tuples support the same operations as hlists. This is achieved by converting the tuple to an hlist, performing the corresponding operation on the hlist and converting back the result. Therefore the performance of an operation on a tuple will be strictly worse than that of the operation on the corresponding hlist. However, tuples *are* a part of the standard scala library and will be more interoperable with the rest of your codebase and code that uses tuples is, by virtue of familiarity, easier to parse. So unless profiling shows that an hlist-style operation is the bottleneck (which will almost never be the case), feel free to use the operations listed. 
 
-As with hlists, all indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right. 
+As with hlists, all indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right. The type signatures for the tuples aren't terribly informative in the examples presented below. For clarity, `/**/` represents an omitted type signature. 
 
 * You can "cons" an element onto a tuple.
+
+```scala
+scala> import typequux._; import TupleOps._
+import typequux._
+import TupleOps._
+
+scala> 22l :*: ("str", true, 1, Some(3.14))
+res0: /**/ = (22,str,true,1,Some(3.14))
+
+scala> 3.14 :*: None :*: res0
+res1: /**/ = (3.14,None,22,str,true,1,Some(3.14))
+```
 * You can append two tuples.
 * You can reverse tuples.
 * You can get an integer representation of its arity.
