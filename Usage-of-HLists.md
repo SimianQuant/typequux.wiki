@@ -94,7 +94,7 @@ res12: /**/ = 3 :+: true :+: HNil
 
 ```scala
 scala> p.take(0)
-res13: typequux.typequux.HNil = HNil
+res13: /**/ = HNil
 
 scala> p.take(4)
 res14: /**/ = 3 :+: true :+: asdf :+: false :+: HNil
@@ -127,18 +127,26 @@ res24: /**/ = p :+: None :+: t :+: Some(is) :+: HNil
 
 ```scala
 scala> m.remove(0)
-res28: typequux.HCons[Int,typequux.HCons[Char,typequux.HCons[Some[String],typequux.HNil.type]]] = 3 :+: t :+: Some(is) :+: HNil
+res28: /**/ = 3 :+: t :+: Some(is) :+: HNil
 
 scala> m.remove(3)
-res29: typequux.typequux.:+:[String,typequux.typequux.:+:[Int,typequux.typequux.:+:[Char,typequux.HNil.type]]] = p :+: 3 :+: t :+: HNil
+res29: /**/ = p :+: 3 :+: t :+: HNil
 
 scala> m.removeRight(0)
-res30: typequux.typequux.:+:[String,typequux.typequux.:+:[Int,typequux.typequux.:+:[Char,typequux.HNil.type]]] = p :+: 3 :+: t :+: HNil
+res30: /**/ = p :+: 3 :+: t :+: HNil
 
 scala> m.removeRight(2)
-res31: typequux.typequux.:+:[String,typequux.HCons[Char,typequux.HCons[Some[String],typequux.HNil.type]]] = p :+: t :+: Some(is) :+: HNil
+res31: /**/ = p :+: t :+: Some(is) :+: HNil
 ```
 * You can map an element
+
+```scala
+scala> m.indexMap(1, (i: Int) => i << 2)
+res34: /**/ = p :+: 12 :+: t :+: Some(is) :+: HNil
+
+scala> m.indexMapRight(1, (c: Char) => (c.toInt, c))
+res35: /**/ = p :+: 3 :+: (116,t) :+: Some(is) :+: HNil
+```
 * You can flatmap an element
 * You can insert an element
 * You can insert a hlist
