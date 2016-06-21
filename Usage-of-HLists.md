@@ -148,6 +148,14 @@ scala> m.indexMapRight(1, (c: Char) => (c.toInt, c))
 res35: /**/ = p :+: 3 :+: (116,t) :+: Some(is) :+: HNil
 ```
 * You can flatmap an element
+
+```scala
+m.indexFlatMap(2, (c: Char) => c.toInt :+: s"${c}asty" :+: HNil)
+res38: /**/ = p :+: 3 :+: 116 :+: tasty :+: Some(is) :+: HNil
+
+scala> m.indexFlatMapRight(1, (c: Char) => Some(s"${c}ense") :+: "Negotiations" :+: 42 :+: HNil)
+res39: /**/ = p :+: 3 :+: Some(tense) :+: Negotiations :+: 42 :+: Some(is) :+: HNil
+```
 * You can insert an element
 * You can insert a hlist
 * You can split at an index
