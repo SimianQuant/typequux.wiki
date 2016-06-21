@@ -254,6 +254,22 @@ scala> ti.t[String].at
 res68: String = ramsay
 ```
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
+
+```scala
+scala> val rz = 3 :+: "ai4" :+: List('r', 'H') :+: HNil; val sz = '3' :+: 2 :+: 'j' :+: "sdfh" :+: HNil
+rz: /**/ = 3 :+: ai4 :+: List(r, H) :+: HNil
+sz: /**/ = 3 :+: 2 :+: j :+: sdfh :+: HNil
+
+scala> rz zip sz
+res69: /**/ = (3,3) :+: (ai4,2) :+: (List(r, H),j) :+: HNil
+
+scala> sz zip rz
+res70: /**/ = (3,3) :+: (2,ai4) :+: (j,List(r, H)) :+: HNil
+
+scala> rz zip sz.tail
+res71: /**/ = (3,2) :+: (ai4,j) :+: (List(r, H),sdfh) :+: HNil
+
+```
 * If each element of a hlist is a tuple2, you can unzip it
 * You can apply natural transformations on hlists
 * You can down convert an hlist
