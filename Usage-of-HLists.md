@@ -327,13 +327,81 @@ res77: /**/ = 14.75 :+: false :+: HNil
 scala>  f fapply y2
 res78: /**/ = 2.875 :+: true :+: HNil
 
-scala>  y1 yapply f // yoda-application to the data, apply the function
+scala>  y1 yapply f // yoda-application: to the data, apply the function
 res79: /**/ = 14.75 :+: false :+: HNil
 
 scala>  y2 yapply f
 res80: /**/ = 2.875 :+: true :+: HNil
 ```
 * You can perform arbitrary arity zips and zipwiths with hlists
+
+```scala
+scala> val sz1 = List(1, 2, 3) :+: List(true, false) :+: HNil
+sz1: /**/ = List(1, 2, 3) :+: List(true, false) :+: HNil
+
+scala> val sz2 = Vector(1, 2, 3) :+: Vector(true, false) :+: Vector("alpha", "beta", "charlie", "delta") :+: Vector(3.14, 2.718, 6.262) :+: HNil
+sz2: /**/ = Vector(1, 2, 3) :+: Vector(true, false) :+: Vector(alpha, beta, charlie, delta) :+: Vector(3.14, 2.718, 6.262) :+: HNil
+
+scala> sz1.azipped
+res81: /**/ = List(1 :+: true :+: HNil, 2 :+: false :+: HNil)
+
+scala> sz2.azipped
+res82: /**/ = Vector(1 :+: true :+: alpha :+: 3.14 :+: HNil, 2 :+: false :+: beta :+: 2.718 :+: HNil)
+
+scala> sz1.zipwith { case i :+: b :+: _ => (b, i) } 
+res83: List[(Boolean, Int)] = List((true,1), (false,2))
+
+scala> sz2.zipwith { case i :+: b :+: s :+: d :+: _ => ((i, s), (b, d))}
+res84: scala.collection.immutable.Vector[((Int, String), (Boolean, Double))] = Vector(((1,alpha),(true,3.14)), ((2,beta),(false,2.718)))
+
+scala> val fibs: Stream[BigInt] = BigInt(0) #:: BigInt(1) #:: fibs.zip(fibs.tail).map { n => n._1 + n._2}
+fibs: Stream[BigInt] = Stream(0, ?)
+
+scala> val nats: Stream[Int] = Stream.from(1)
+nats: Stream[Int] = Stream(1, ?)
+
+scala> val pows: Stream[Long] = {def go(n: Int): Stream[Long] = (1L << n) #:: go(n + 1); go(1) }
+pows: Stream[Long] = Stream(2, ?)
+
+scala> val fz1 = fibs :+: nats :+: HNil
+fz1: /**/ = Stream(0, ?) :+: Stream(1, ?) :+: HNil
+
+scala> val fz2 = fibs :+: nats :+: pows :+: HNil
+fz2: /**/ = Stream(0, ?) :+: Stream(1, ?) :+: Stream(2, ?) :+: HNil
+
+scala> val fz3 = fibs :+: nats :+: Stream.empty[String] :+: HNil
+fz3: /**/ = Stream(0, ?) :+: Stream(1, ?) :+: Stream() :+: HNil
+
+scala> fz1.azipped
+res85: /**/ = Stream(0 :+: 1 :+: HNil, ?)
+
+scala> (res85 take 5).toList
+res87: /**/ = List(0 :+: 1 :+: HNil, 1 :+: 2 :+: HNil, 1 :+: 3 :+: HNil, 2 :+: 4 :+: HNil, 3 :+: 5 :+: HNil)
+
+scala> fz2.azipped
+res88: /**/ = Stream(0 :+: 1 :+: 2 :+: HNil, ?)
+
+scala> (res88 take 3).toVector
+res89: /**/ = Vector(0 :+: 1 :+: 2 :+: HNil, 1 :+: 2 :+: 4 :+: HNil, 1 :+: 3 :+: 8 :+: HNil)
+
+scala> fz3.azipped
+res90: /**/ = Stream()
+
+scala> fz1.zipwith { case b :+: i :+: _ => (i, b) }
+res91: Stream[(Int, BigInt)] = Stream((1,0), ?)
+
+scala> (res91 take 3).toArray
+res92: Array[(Int, BigInt)] = Array((1,0), (2,1), (3,1))
+
+scala> fz2.zipwith { case b :+: i :+: l :+: _ => (i, (b, l)) }
+res93: Stream[(Int, (BigInt, Long))] = Stream((1,(0,2)), ?)
+
+scala> (res93 take 3).toList
+res94: List[(Int, (BigInt, Long))] = List((1,(0,2)), (2,(1,4)), (3,(1,8)))
+
+scala> fz3.zipwith { case b :+: i :+: s :+: _ => (i, b, s) }
+res95: Stream[(Int, BigInt, String)] = Stream()
+```
 * Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
 
 ### See also
