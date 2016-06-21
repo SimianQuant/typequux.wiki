@@ -80,19 +80,19 @@ res25: Int = 13
 
 ```scala
 scala> p.drop(3)
-res26: (Boolean, Char, Unit, Int, Double) = (false,k,(),13,9.3)
+res26: /**/ = (false,k,(),13,9.3)
 
 scala> p.dropRight(2)
-res27: (Int, Boolean, String, Boolean, Char, Unit) = (3,true,asdf,false,k,())
+res27: /**/ = (3,true,asdf,false,k,())
 ```
 * You can take elements. The argument is the number of elements to take.
 
 ```scala
 scala> p.take(2)
-res28: (Int, Boolean) = (3,true)
+res28: /**/ = (3,true)
 
 scala> p.takeRight(4)
-res29: (Char, Unit, Int, Double) = (k,(),13,9.3)
+res29: /**/ = (k,(),13,9.3)
 ```
 * You can update individual elements
 
@@ -125,9 +125,56 @@ scala> p.removeRight(2)
 res37: /**/ = (3,true,asdf,false,k,13,9.3)
 ```
 * You can map an element
+
+```scala
+scala> val m = ("p", 3, 't', List("puppies", "kittens", "goat"), Some("is"))
+m: /**/ = (p,3,t,List(puppies, kittens, goat),Some(is))
+
+scala> m.indexMap(1, (i: Int) => i << 2)
+res42: /**/ = (p,12,t,List(puppies, kittens, goat),Some(is))
+
+scala> m.indexMapRight(2, (c: Char) => c.toInt)
+res43: /**/ = (p,3,116,List(puppies, kittens, goat),Some(is))
+```
 * You can flatmap an element (so long as a tuple of the resulting arity can be constructed)
+
+```scala
+scala> m.indexFlatMap(2, (c: Char) => (c, c.toInt, s"${c}ype quux"))
+res44: /**/ = (p,3,t,116,type quux,List(puppies, kittens, goat),Some(is))
+
+scala> m.indexFlatMapRight(1, (l: List[String]) => (l.length, l.filter(_.length > 4), l.map(s => Some(s))))
+res50: /**/ = (p,3,t,3,List(puppies, kittens),List(Some(puppies), Some(kittens), Some(goat)),Some(is))
+```
 * You can insert an element. The index is the position at which the inserted element will go.
-* You can insert a tuple. The index is the position at which the first element of the inserted tuple will go. 
+
+```scala
+scala> m.insert(0, None)
+res52: /**/ = (None,p,3,t,List(puppies, kittens, goat),Some(is))
+
+scala> m.insert(2, Some(42))
+res53: /**/ = (p,3,Some(42),t,List(puppies, kittens, goat),Some(is))
+
+scala> m.insertRight(0, None)
+res54: /**/ = (p,3,t,List(puppies, kittens, goat),Some(is),None)
+
+scala> m.insertRight(2, List(0, 1, 1, 2, 3, 5, 8))
+res55: /**/ = (p,3,t,List(0, 1, 1, 2, 3, 5, 8),List(puppies, kittens, goat),Some(is))
+```
+* You can insert a tuple. The index is the position at which the first element of the inserted tuple will go.
+
+```scala
+scala> m.insertM(0, (true, "foo", 2))
+res56: /**/ = (true,foo,2,p,3,t,List(puppies, kittens, goat),Some(is))
+
+scala> m.insertM(2, (true, "foo", 2))
+res57: /**/ = (p,3,true,foo,2,t,List(puppies, kittens, goat),Some(is))
+
+scala> m.insertMRight(0, (true, "foo", 2))
+res58: /**/ = (p,3,t,List(puppies, kittens, goat),Some(is),true,foo,2)
+
+scala> m.insertMRight(1, (true, "foo", 2))
+res59: /**/ = (p,3,t,List(puppies, kittens, goat),true,foo,2,Some(is))
+```
 * You can split at an index
 * You can zip two tuples together. The arity of the resulting tuple is the minimum of the arity of the originals
 * If each element of a tuple is a tuple2, you can unzip it
