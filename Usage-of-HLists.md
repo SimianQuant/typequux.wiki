@@ -245,13 +245,21 @@ res66: /**/ = (3 :+: true :+: asdf :+: HNil,k :+: () :+: 9.3 :+: HNil)
 
 ```
 * When indexing by type, if  case multiple elements have the indexed type, the element furthest to the right is selected
+
+```scala
+scala> val ti = 3.14159 :+: "john" :+: List("puppy, kitten") :+: Some("snow") :+: "ramsay" :+: (22L, 11.14) :+: HNil
+ti: /**/ = 3.14159 :+: john :+: List(puppy, kitten) :+: Some(snow) :+: ramsay :+: (22,11.14) :+: HNil
+
+scala> ti.t[String].at
+res68: String = ramsay
+```
 * You can zip two hlists together. The length of the resulting list is the minimum of the length of the originals
 * If each element of a hlist is a tuple2, you can unzip it
 * You can apply natural transformations on hlists
 * You can down convert an hlist
 * You can apply an hlist of functions to a hlist of arguments. Or you could yoda-apply it for kicks
 * You can perform arbitrary arity zips and zipwiths on traversables with hlists
-* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use foreach, count, exists, forall and foldleft as you would with a standard library list
+* Provided that there exists an implicit conversion exists to a common type for each element type of a hlist, you can use `foreach`, `count`, `exists`, `forall` and `foldleft` as you would with a standard library list
 
 ### See also
 * [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
