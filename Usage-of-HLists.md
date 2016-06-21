@@ -1,8 +1,10 @@
 TypeQuux ships with a rich API for operating on heterogenous lists and subsumes operations typically associated with klists. Operations that would result in runtime errors (mostly) do not compile. All indexed operations (`apply`, `drop`, `take` etc) are 0-based and can be indexed from the left or the right.
 
+The type signatures for hlists can be quite long and are not terribly informative in the examples presented below. `/**/` represents an omitted (for clarity) type signature. 
+
 * They are covariant
 
-    ```scala
+```scala
 import typequux._ // package
 import typequux._ // package object
 
@@ -16,6 +18,17 @@ val l: AT = a
 val s: ST = a
 ```
 * They support value level length
+
+```scala
+scala> val hl1 = true :+: "foo" :+: 2 :+: Some("one is waiting for you") :+: HNil
+hl1: /**/ = true :+: foo :+: 2 :+: Some(one is waiting for you) :+: HNil
+
+scala> hl1.length
+res1: Long = 4
+
+scala> HNil.length
+res2: Long = 0
+```
 * You can select an element
 * You can drop elements
 * You can take elements
