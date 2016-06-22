@@ -24,9 +24,77 @@ Finding the successor or the predecessor is a constant time operation for peano 
 The type constructers included in the `Nat` trait are unlikely to be useful in practice. The companion object provided type constructors that implement common operations. Supported operations are:
 
 * Addition
+
+```scala
+scala> import typequux._; import Nat._
+import typequux._
+import Nat._
+
+scala> implicitly[_2 + _3 =:= _5]
+res0: =:=[typequux.Nat.+[typequux.Nat._2,typequux.Nat._3],typequux.Nat._5] = <function1>
+
+scala> implicitly[_4 + _0 =:= _4]
+res1: =:=[typequux.Nat.+[typequux.Nat._4,typequux.Nat._0],typequux.Nat._4] = <function1>
+```
 * Multiplication
+
+```scala
+scala> implicitly[_5 * _0 =:= _0]
+res2: =:=[typequux.Nat.*[typequux.Nat._5,typequux.Nat._0],typequux.Nat._0] = <function1>
+
+scala> implicitly[_1 * _6 =:= _6]
+res3: =:=[typequux.Nat.*[typequux.Nat._1,typequux.Nat._6],typequux.Nat._6] = <function1>
+
+scala> implicitly[_2 * _3 =:= _6]
+res4: =:=[typequux.Nat.*[typequux.Nat._2,typequux.Nat._3],typequux.Nat._6] = <function1>
+```
 * Exponentiation
+
+```scala
+scala> implicitly[_6 ^ _0 =:= _1]
+res5: =:=[typequux.Nat.^[typequux.Nat._6,typequux.Nat._0],typequux.Nat._1] = <function1>
+
+scala> implicitly[_7 ^ _1 =:= _7]
+res6: =:=[typequux.Nat.^[typequux.Nat._7,typequux.Nat._1],typequux.Nat._7] = <function1>
+
+scala> implicitly[_1 ^ _4 =:= _1]
+res8: =:=[typequux.Nat.^[typequux.Nat._1,typequux.Nat._4],typequux.Nat._1] = <function1>
+
+scala> implicitly[_2 ^ _3 =:= _8]
+res10: =:=[typequux.Nat.^[typequux.Nat._2,typequux.Nat._3],typequux.Nat._8] = <function1>
+
+scala> implicitly[_3 ^ _2 =:= _9]
+res11: =:=[typequux.Nat.^[typequux.Nat._3,typequux.Nat._2],typequux.Nat._9] = <function1>
+```
 * Factorial
+
+```scala
+scala> implicitly[Fact[_0] =:= _1]
+res12: =:=[typequux.Nat.Fact[typequux.Nat._0],typequux.Nat._1] = <function1>
+
+scala> implicitly[Fact[_1] =:= _1]
+res13: =:=[typequux.Nat.Fact[typequux.Nat._1],typequux.Nat._1] = <function1>
+
+scala> implicitly[Fact[_3] =:= _6]
+res14: =:=[typequux.Nat.Fact[typequux.Nat._3],typequux.Nat._6] = <function1>
+```
 * Comparators
+
+```scala
+scala> implicitly[_0 < _3 =:= True]
+res15: =:=[typequux.Nat.<[typequux.Nat._0,typequux.Nat._3],typequux.True] = <function1>
+
+scala> implicitly[_5 <= _5 =:= True]
+res16: =:=[typequux.Nat.<=[typequux.Nat._5,typequux.Nat._5],typequux.True] = <function1>
+
+scala> implicitly[_5 === _5 =:= True]
+res17: =:=[typequux.Nat.===[typequux.Nat._5,typequux.Nat._5],typequux.True] = <function1>
+
+scala> implicitly[_6 >= _4 =:= True]
+res18: =:=[typequux.Nat.>=[typequux.Nat._6,typequux.Nat._4],typequux.True] = <function1>
+
+scala> implicitly[_6 > _4 =:= True]
+res19: =:=[typequux.Nat.>[typequux.Nat._6,typequux.Nat._4],typequux.True] = <function1>
+```
 
 Subtraction is implemented by a marker typeclass.  
