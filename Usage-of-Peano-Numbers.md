@@ -6,4 +6,14 @@ trait Nat0 extends Nat
 trait Succ[N <: Nat] extends Nat
 ```
 
-Finding the successor or the predecessor is a constant time operation for peano numbers, which is why they are often used as indexers. However, they are cumbersome to construct (since every preceding number needs to be constructed first) and every other operation requires linear time or worse. This makes them unsuitable for most of the more complex constructs included in the library, which is why typequux uses exclusively uses [dense numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers). A rich implementation of peano numbers is provided nonetheless because it is an important primitive that may find utility in the code that you write. 
+Finding the successor or the predecessor is a constant time operation for peano numbers, which is why they are often used as indexers. However, they are cumbersome to construct (since every preceding number needs to be constructed first) and every other operation requires linear time or worse. This makes them unsuitable for most of the more complex constructs included in the library, which is why typequux uses exclusively uses [dense numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers). A rich implementation of Peano numbers is provided nonetheless because it is an important primitive that may find utility in the code that you write. 
+
+The type constructers included in the `Nat` trait are unlikely to be useful in practice. The companion object provided type constructors that implement common operations. Supported operations are:
+
+* Addition
+* Multiplication
+* Exponentiation
+* Factorial
+* Comparators
+
+Subtraction is implemented by a marker typeclass.  
