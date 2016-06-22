@@ -109,3 +109,35 @@ res24: typequux.NatDiff[typequux.Nat._3,typequux.Nat._0,typequux.Nat._3] = typeq
 scala> implicitly[NatDiff[_6, _2, _4]]
 res25: typequux.NatDiff[typequux.Nat._6,typequux.Nat._2,typequux.Nat._4] = typequux.NatDiff$$anon$2@3ae254c2
 ```
+
+You can obtain a value level representation of a type level boolean.
+
+```scala
+scala> Nat.toInt[_0]
+res26: Int = 0
+
+scala> Nat.toInt[_4]
+res27: Int = 4
+
+scala> Nat.toInt[_5 + _9]
+res28: Int = 14
+
+scala> Nat.toInt[_5 * _9]
+res29: Int = 45
+```
+
+Peano numbers can be shown to satisfy:
+
+* Additive Commutativity: +[A, B] =:= +[B, A]
+* Multiplicative Commutativity: *[A, B] =:= *[B, A]
+* Additive Associativity: +[A, +[B, C]] =:= +[+[A, B], C]
+* Multiplicative Associativity: *[A, *[B, C]] =:= *[*[A, B], C]
+* Distributivity: *[+[A, B], C] =:= +[*[A, C], *[B, C]]
+* Additive Identity: +[A, _0] =:= A, +[_0, A] =:= A
+* Multiplicative Identity: *[A, _1] =:= A, *[_1, A] =:= A
+* Exponent Zero: ^[A, _0] =:= _1
+* Exponent Identity: ^[A, _1] =:= A
+* Exponent One: ^[_1, A] =:= _1
+* Total Order
+
+Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/NatSpec.scala) for examples. 
