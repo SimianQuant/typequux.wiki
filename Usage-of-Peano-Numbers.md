@@ -98,3 +98,14 @@ res19: =:=[typequux.Nat.>[typequux.Nat._6,typequux.Nat._4],typequux.True] = <fun
 ```
 
 Subtraction is implemented by a marker typeclass.  
+
+```scala
+scala> implicitly[NatDiff[_0, _0, _0]]
+res22: typequux.NatDiff[typequux.Nat._0,typequux.Nat._0,typequux.Nat._0] = typequux.NatDiff$$anon$1@4f833b8a
+
+scala> implicitly[NatDiff[_3, _0, _3]]
+res24: typequux.NatDiff[typequux.Nat._3,typequux.Nat._0,typequux.Nat._3] = typequux.NatDiff$$anon$1@734bee82
+
+scala> implicitly[NatDiff[_6, _2, _4]]
+res25: typequux.NatDiff[typequux.Nat._6,typequux.Nat._2,typequux.Nat._4] = typequux.NatDiff$$anon$2@3ae254c2
+```
