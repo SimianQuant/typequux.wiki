@@ -1,1 +1,9 @@
-Usage of peano numbers
+Many typelevel constructs like [heterogenous lists](https://github.com/harshad-deo/typequux/wiki/Usage-of-HLists) (an in the case of this library, also [type sets](https://github.com/harshad-deo/typequux/wiki/Usage-of-Type-Sets), [type maps](https://github.com/harshad-deo/typequux/wiki/Usage-of-Type-Maps), [literal singleton types](https://github.com/harshad-deo/typequux/wiki/Usage-of-Singleton-Types-for-Literals) and other constructs derived from them) rely on an encoding of natural numbers at the type level. Peano numbers are the simplest encodings of natural numbers - a numeric type is either 0 or a successor of another. 
+
+```scala
+sealed trait Nat 
+trait Nat0 extends Nat
+trait Succ[N <: Nat] extends Nat
+```
+
+Finding the successor or the predecessor is a constant time operation for peano numbers, which is why they are often used as indexers. However, they are cumbersome to construct (since every preceding number needs to be constructed first) and every other operation requires linear time or worse. This makes them unsuitable for most of the more complex constructs included in the library, which is why typequux uses exclusively uses [dense numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers). A rich implementation of peano numbers is provided nonetheless because it is an important primitive that may find utility in the code that you write. 
