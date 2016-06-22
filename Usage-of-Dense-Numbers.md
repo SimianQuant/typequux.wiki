@@ -29,3 +29,56 @@ object Dense {
 ```
 
 By construction, left shift and right shift are constant time operations while all other times are log-time or worse. Therefore, in theory, indexers that use dense numbers are less efficient than those that use Peano numbers. In practice, the difference can be ignored and is compensated several times over by the performance gained in other operations. This is why typequux exclusively uses dense numbers to encode natural numbers into types. 
+
+The type signatures for dense numbers can be quite long and are not terribly informative. `/**/` represents an omitted (for clarity) type signature. 
+
+Some of the type constructors that are a part of the `Dense` trait may be useful in practice. 
+* Increment
+
+```scala
+scala> import typequux._; import Dense._
+import typequux._
+import Dense._
+
+scala> implicitly[_0#Inc =:= _1]
+res0: /**/ = <function1>
+
+scala> implicitly[_7#Inc =:= _8]
+res2: /**/ = <function1>
+```
+* Decrement
+
+```scala
+scala> implicitly[_1#Dec =:= _0]
+res3: /**/ = <function1>
+
+scala> implicitly[_16#Dec =:= _15]
+res4: /**/ = <function1>
+```
+* Left Shift
+
+```scala
+scala> implicitly[_0#ShiftL =:= _0]
+res5: /**/ = <function1>
+
+scala> implicitly[_1#ShiftL =:= _2]
+res6: /**/ = <function1>
+
+scala> implicitly[_3#ShiftL =:= _6]
+res7: /**/ = <function1>
+```
+* Right Shift
+
+```scala
+scala> implicitly[_0#ShiftR =:= _0]
+res8: /**/ = <function1>
+
+scala> implicitly[_1#ShiftR =:= _0]
+res9: /**/ = <function1>
+
+scala> implicitly[_2#ShiftR =:= _1]
+res10: /**/ = <function1>
+
+scala> implicitly[_7#ShiftR =:= _3]
+res11: /**/ = <function1>
+```
