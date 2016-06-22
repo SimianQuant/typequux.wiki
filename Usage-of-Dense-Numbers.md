@@ -32,7 +32,7 @@ By construction, left shift and right shift are constant time operations while a
 
 The type signatures for dense numbers can be quite long and are not terribly informative. `/**/` represents an omitted (for clarity) type signature. 
 
-Some of the type constructors that are a part of the `Dense` trait may be useful in practice. 
+Some of the type constructors that are a part of the `Dense` trait are useful in practice. 
 * Increment
 
 ```scala
@@ -81,4 +81,82 @@ res10: /**/ = <function1>
 
 scala> implicitly[_7#ShiftR =:= _3]
 res11: /**/ = <function1>
+```
+
+The companion object provides type constructors that implement common operations. Supported operations are: 
+
+* Addition
+
+```scala
+scala> import Dense._
+import Dense._
+
+scala> implicitly[_2 + _3 =:= _5]
+res12: /**/ = <function1>
+
+scala> implicitly[_6 + _0 =:= _6]
+res13: /**/ = <function1>
+
+scala> implicitly[_0 + _2 =:= _2]
+res14: /**/ = <function1>
+```
+* Multiplication
+
+```scala
+scala> implicitly[_4 * _0 =:= _0]
+res15: =:=[typequux.Dense.*[typequux.Dense._4,typequux.Dense._0],typequux.Dense._0] = <function1>
+
+scala> implicitly[_7 * _1 =:= _7]
+res16: =:=[typequux.Dense.*[typequux.Dense._7,typequux.Dense._1],typequux.Dense._7] = <function1>
+
+scala> implicitly[_3 * _4 =:= _12]
+res17: =:=[typequux.Dense.*[typequux.Dense._3,typequux.Dense._4],typequux.Dense._12] = <function1>
+
+scala> implicitly[_4 * _4 =:= _16]
+res18: =:=[typequux.Dense.*[typequux.Dense._4,typequux.Dense._4],typequux.Dense._16] = <function1>
+```
+* Exponentiation
+
+```scala
+scala> implicitly[_5 ^ _0 =:= _1]
+res19: /**/ = <function1>
+
+scala> implicitly[_7 ^ _1 =:= _7]
+res20: /**/ = <function1>
+
+scala> implicitly[_1 ^ _4 =:= _1]
+res21: /**/ = <function1>
+
+scala> implicitly[_3 ^ _2 =:= _9]
+res22: /**/ = <function1>
+
+scala> implicitly[_2 ^ _4 =:= _16]
+res23: /**/ = <function1>
+```
+* Comparators
+
+```scala
+scala> implicitly[_0 < _3 =:= True]
+res26: /**/ = <function1>
+
+scala> implicitly[_5 <= _5 =:= True]
+res27: /**/ = <function1>
+
+scala> implicitly[_5 === _5 =:= True]
+res28: /**/ = <function1>
+
+scala> implicitly[_5 === _7 =:= False]
+res29: /**/ = <function1>
+
+scala> implicitly[_7 > _4 =:= True]
+res30: /**/ = <function1>
+
+scala> implicitly[_7 >= _4 =:= True]
+res31: /**/ = <function1>
+
+scala> implicitly[Max[_4, _5] =:= _5]
+res32: /**/ = <function1>
+
+scala> implicitly[Min[_5, _9] =:= _5]
+res33: /**/ = <function1>
 ```
