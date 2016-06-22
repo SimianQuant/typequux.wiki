@@ -385,5 +385,6 @@ scala> cvt.foldLeft[Int, Lengthable](0)(_ + _.length)
 res94: Int = 52
 ```
 ### See also
+* [Source](https://github.com/harshad-deo/typequux/blob/master/src/main/scala/typequux/TupleOps.scala)
 * [Arity index constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Index-Constraints)
 * [Arity zip constraints](https://github.com/harshad-deo/typequux/wiki/Usage-of-Arity-Zip-Constraints)
