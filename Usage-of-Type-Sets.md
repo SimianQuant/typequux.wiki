@@ -124,3 +124,17 @@ scala> implicitly[Eqv1 =:= Eqv2]
 scala> implicitly[Eqv1 Eq Eqv2 =:= True]
 res26: =:=[typequux.DenseSet.Eq[Eqv1,Eqv2],typequux.True] = <function1>
 ```
+
+Dense sets can be shown to satisfy: 
+
+* Union Identity: `True =:= Eq[X, X Union X]`
+* Union Commutativity: `True =:= Eq[X Union Y, Y Union X]`
+* Union Associativity: `True =:= Eq[Union[X, Union[Y, Z]], Union[Union[X, Y], Z]]`
+
+Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/DenseSetSpec.scala) for examples. Dense sets can be combined with singleton types for literals to do some interesting things. See the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/DenseSetLiteralSpec.scala) for the same. 
+
+### See Also
+* [Church Booleans](https://github.com/harshad-deo/typequux/wiki/Usage-of-Church-Booleans)
+* [Dense Numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers)
+* [Type Maps](https://github.com/harshad-deo/typequux/wiki/Usage-of-Type-Maps)
+* [Singleton Types for Literals](https://github.com/harshad-deo/typequux/wiki/Usage-of-Singleton-Types-for-Literals)
