@@ -134,6 +134,7 @@ Dense sets can be shown to satisfy:
 Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/DenseSetSpec.scala) for examples. Dense sets can be combined with singleton types for literals to do some interesting things. See the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/DenseSetLiteralSpec.scala) for the same. 
 
 ### See Also
+* [Source](https://github.com/harshad-deo/typequux/blob/master/src/main/scala/typequux/DenseSet.scala)
 * [Church Booleans](https://github.com/harshad-deo/typequux/wiki/Usage-of-Church-Booleans)
 * [Dense Numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers)
 * [Type Maps](https://github.com/harshad-deo/typequux/wiki/Usage-of-Type-Maps)
