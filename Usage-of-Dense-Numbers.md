@@ -160,3 +160,29 @@ res32: /**/ = <function1>
 scala> implicitly[Min[_5, _9] =:= _5]
 res33: /**/ = <function1>
 ```
+
+Subtraction is implemented by a marker typeclass.
+
+```scala
+scala> implicitly[DenseDiff[_0, _0, _0]]
+res34: /**/ = typequux.DenseDiff$$anon$1@777c8406
+
+scala> implicitly[DenseDiff[_4, _0, _4]]
+res35: /**/ = typequux.DenseDiff$$anon$1@3673b030
+
+scala> implicitly[DenseDiff[_13, _5, _8]]
+res36: /**/ = typequux.DenseDiff$$anon$2@36c054d1
+```
+
+You can obtain a value level representation of a dense number
+
+```scala
+scala> Dense.toLong[_0]
+res37: Long = 0
+
+scala> Dense.toLong[_16]
+res38: Long = 16
+
+scala> Dense.toLong[_16 * _4]
+res39: Long = 64
+```
