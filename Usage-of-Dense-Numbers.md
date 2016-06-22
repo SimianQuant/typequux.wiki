@@ -186,3 +186,26 @@ res38: Long = 16
 scala> Dense.toLong[_16 * _4]
 res39: Long = 64
 ```
+
+Dense numbers can be shown to satisfy: 
+
+* Additive Commutativity: `+[A, B] =:= +[B, A]`
+* Multiplicative Commutativity: `*[A, B] =:= *[B, A]`
+* Additive Associativity: `+[A, +[B, C]] =:= +[+[A, B], C]`
+* Multiplicative Associativity: `*[A, *[B, C]] =:= *[*[A, B], C]`
+* Distributivity: `*[+[A, B], C] =:= +[*[A, C], *[B, C]]`
+* Additive Identity: `+[A, _0] =:= A`, `+[_0, A] =:= A`
+* Multiplicative Identity: `*[A, _1] =:= A`, `*[_1, A] =:= A`
+* Decrement of Increment: `A#Inc#Dec =:= A`
+* Right Shift of Left Shift: `A#ShiftL#ShiftR =:= A`
+* Left Shift: `A#ShiftL =:= *[A, _2]`
+* Right Shift: `Xor[===[A, _2 * A#ShiftR], ===[A, *[_2, A#ShiftR] + _1]] =:= True`
+* Exponent Combine 1: `*[A ^ B, A ^ C] =:= ^[A, B + C]`
+* Exponent Combine 2: `^[A ^ B, C] =:= ^[A, B * C]`
+* Exponent Combine 3: `*[A ^ C, B ^ C] =:= ^[A * B, C]`
+* Exponent Identity: `^[A, _1] =:= A`
+* Exponent Zero: `^[A, _0] =:= _1`
+* Exponent One: `^[_1, A] =:= _1`
+* Total Order
+
+Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/DenseSpec.scala) for examples
