@@ -4,9 +4,22 @@ Many typelevel constructs like [heterogenous lists](https://github.com/harshad-d
 sealed trait Nat 
 trait Nat0 extends Nat
 trait Succ[N <: Nat] extends Nat
+
+object Nat {
+  type _0 = Nat0
+  type _1 = Succ[_0]
+  type _2 = Succ[_1]
+  type _3 = Succ[_2]
+  type _4 = Succ[_3]
+  type _5 = Succ[_4]
+  type _6 = Succ[_5]
+  type _7 = Succ[_6]
+  type _8 = Succ[_7]
+  type _9 = Succ[_8]
+}
 ```
 
-Finding the successor or the predecessor is a constant time operation for peano numbers, which is why they are often used as indexers. However, they are cumbersome to construct (since every preceding number needs to be constructed first) and every other operation requires linear time or worse. This makes them unsuitable for most of the more complex constructs included in the library, which is why typequux exclusively uses [dense numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers). A rich implementation of Peano numbers is provided nonetheless because it is an important primitive that may find utility in the code that you write. 
+Finding the successor or the predecessor is a constant time operation for peano numbers which is why they are often used as indexers. However, they are cumbersome to construct (since every preceding number needs to be constructed first) and every other operation requires linear time or worse. This makes them unsuitable for most of the more complex constructs included in the library, which is why typequux exclusively uses [dense numbers](https://github.com/harshad-deo/typequux/wiki/Usage-of-Dense-Numbers). A rich implementation of Peano numbers is provided nonetheless because it is an important primitive that may find utility in the code that you write. 
 
 The type constructers included in the `Nat` trait are unlikely to be useful in practice. The companion object provided type constructors that implement common operations. Supported operations are:
 
