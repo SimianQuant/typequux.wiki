@@ -1,3 +1,4 @@
+* [Landing](https://github.com/harshad-deo/typequux/wiki)
 * [Pre-requisites](https://github.com/harshad-deo/typequux/wiki/Pre-Requisites)
 * Usage
     - [Church Booleans](https://github.com/harshad-deo/typequux/wiki/Usage-of-Church-Booleans)
