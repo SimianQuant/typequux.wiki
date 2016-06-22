@@ -157,24 +157,24 @@ res31: Boolean = false
 ```
 
 Church booleans can be shown to satisfy the following laws:
-* Associativity of Or: ||[A, B || C] =:= ||[A || B, C]
-* Associativity of And: &&[A, B && C] =:= &&[A && B, C]
-* Commutativity of Or: ||[A, B] =:= ||[B, A]
-* Commutativity of And: &&[A, B] =:= &&[B, A]
-* Distributivity of Or over And: ||[A, B && C] =:= &&[A || B, A || C]
-* Distributivity of And over Or: &&[A, B || C] =:= ||[A && B, A && C]
-* Identity for Or: ||[A, False] =:= A
-* Identity for And: &&[A, True] =:= A
-* Annhilator for Or: ||[A, True] =:= True
-* Annhilator for And: &&[A, False] =:= False
-* Idempotence of Or: ||[A, A] =:= A
-* Idempotence of And: &&[A, A] =:= A
-* Absorption 1: &&[A, A || B] =:= A
-* Absorbtion 2: ||[A, A && B] =:= A
-* Complementation 1: &&[A, Not[A]] =:= False
-* Complementation 2: ||[A, Not[A]] =:= True
-* Double Negation: Not[Not[A]] =:= A
-* De Morgan 1: &&[Not[A], Not[B]] =:= Not[A || B]
-* De Morgan 2: ||[Not[A], Not[B]] =:= Not[A && B]
+* Associativity of Or: `||[A, B || C] =:= ||[A || B, C]`
+* Associativity of And: `&&[A, B && C] =:= &&[A && B, C]`
+* Commutativity of Or: `||[A, B] =:= ||[B, A]`
+* Commutativity of And: `&&[A, B] =:= &&[B, A]`
+* Distributivity of Or over And: `||[A, B && C] =:= &&[A || B, A || C]`
+* Distributivity of And over Or: `&&[A, B || C] =:= ||[A && B, A && C]`
+* Identity for Or: `||[A, False] =:= A`
+* Identity for And: `&&[A, True] =:= A`
+* Annhilator for Or: `||[A, True] =:= True`
+* Annhilator for And: `&&[A, False] =:= False`
+* Idempotence of Or: `||[A, A] =:= A`
+* Idempotence of And: `&&[A, A] =:= A`
+* Absorption 1: `&&[A, A || B] =:= A`
+* Absorbtion 2: `||[A, A && B] =:= A`
+* Complementation 1: `&&[A, Not[A]] =:= False`
+* Complementation 2: `||[A, Not[A]] =:= True`
+* Double Negation: `Not[Not[A]] =:= A`
+* De Morgan 1: `&&[Not[A], Not[B]] =:= Not[A || B]`
+* De Morgan 2: `||[Not[A], Not[B]] =:= Not[A && B]`
 
 Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/BoolSpec.scala) for the proofs. 
