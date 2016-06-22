@@ -141,3 +141,6 @@ Peano numbers can be shown to satisfy:
 * Total Order
 
 Refer to the [test cases](https://github.com/harshad-deo/typequux/blob/master/src/test/scala/typequux/NatSpec.scala) for examples. 
+
+### See Also
+* [Source](https://github.com/harshad-deo/typequux/blob/master/src/main/scala/typequux/Nat.scala)
