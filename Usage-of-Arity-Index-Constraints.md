@@ -1,1 +1,0 @@
-Usage of Arity Index Constraints
