@@ -1,1 +1,0 @@
-Usage of String Indexed Collection Constraints
